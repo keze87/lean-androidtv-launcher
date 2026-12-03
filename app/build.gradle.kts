@@ -37,6 +37,12 @@ android {
         compose = true
     }
 
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+        }
+    }
+
     signingConfigs {
         if (releaseKeystoreFile != null &&
             !releaseStorePassword.isNullOrEmpty() &&

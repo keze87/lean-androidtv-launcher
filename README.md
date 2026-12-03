@@ -27,3 +27,7 @@ Launcher minimalista, sin publicidad y de ultra bajo consumo para **Android TV /
 # Desplegar por ADB
 ./deploy.sh
 ```
+
+## 📜 Atribuciones y Licencias de Terceros
+
+Este proyecto se distribuye bajo licencia [MIT](LICENSE) e incluye **Gradle Wrapper** (`gradle/wrapper/gradle-wrapper.jar`) bajo licencia **Apache-2.0**, además de dependencias AndroidX / Jetpack Compose (**Apache-2.0**).

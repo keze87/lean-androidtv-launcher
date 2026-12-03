@@ -1,5 +1,7 @@
 import java.io.File
+import java.util.Calendar
 import java.util.Properties
+import java.util.TimeZone
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -26,11 +28,38 @@ android {
     compileSdk = 36
 
     defaultConfig {
+        val buildUtcCal = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+        val computedVersionCode =
+            (buildUtcCal.get(Calendar.YEAR) - 2020) * 1000000 +
+                buildUtcCal.get(Calendar.DAY_OF_YEAR) * 1440 +
+                buildUtcCal.get(Calendar.HOUR_OF_DAY) * 60 +
+                buildUtcCal.get(Calendar.MINUTE)
+        val computedVersionName =
+            String.format(
+                "%02d.%02d.%02d-%02d%02d",
+                buildUtcCal.get(Calendar.YEAR) % 100,
+                buildUtcCal.get(Calendar.MONTH) + 1,
+                buildUtcCal.get(Calendar.DAY_OF_MONTH),
+                buildUtcCal.get(Calendar.HOUR_OF_DAY),
+                buildUtcCal.get(Calendar.MINUTE),
+            )
+        val baseVersionCode =
+            (project.findProperty("ANDROID_VERSION_CODE")?.toString()?.trim()
+                ?: System.getenv("ANDROID_VERSION_CODE")?.trim())
+                ?.takeIf { it.isNotEmpty() }
+                ?.toInt()
+                ?: computedVersionCode
+        val baseVersionName =
+            (project.findProperty("ANDROID_VERSION_NAME")?.toString()?.trim()
+                ?: System.getenv("ANDROID_VERSION_NAME")?.trim())
+                ?.takeIf { it.isNotEmpty() }
+                ?: computedVersionName
+
         applicationId = "ar.carpincho.launcher"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = baseVersionCode
+        versionName = baseVersionName
     }
 
     buildFeatures {

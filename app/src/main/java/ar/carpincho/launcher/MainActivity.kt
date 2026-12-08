@@ -69,6 +69,12 @@ class MainActivity : ComponentActivity() {
     private val isForeground = mutableStateOf(true)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val crashLog = CrashLogStore(java.io.File(filesDir, "logs"))
+        val previousHandler = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, error ->
+            crashLog.record("uncaught:${thread.name}", error)
+            previousHandler?.uncaughtException(thread, error)
+        }
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
             homeIntentTrigger.intValue = 1

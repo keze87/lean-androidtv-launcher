@@ -56,7 +56,9 @@ jobs:
             echo "❌ No se encontró el APK release generado." >&2
             exit 1
           fi
-          RELEASE_APK="$(dirname "$APK_PATH")/TV-Launcher-universal-$(date -u +%y%m%d).apk"
+          VERSION_NAME="${GITHUB_REF_NAME:-$(date -u +%y.%m.%d)}"
+          RUN_NUM="${GITHUB_RUN_NUMBER:-0}"
+          RELEASE_APK="$(dirname "$APK_PATH")/TV-Launcher-universal-${VERSION_NAME}-${RUN_NUM}.apk"
           mv "$APK_PATH" "$RELEASE_APK"
           echo "path=$RELEASE_APK" >> "$GITHUB_OUTPUT"
 

@@ -80,11 +80,20 @@ class LauncherApiParsingTest {
         assertEquals("06h", metric.today?.hourly?.firstOrNull()?.hour)
         assertNull(metric.errorMessage)
 
-        val imperial = LauncherApi.parseWeatherJson(json, "Salta", useFahrenheit = true)
+        val imperial = LauncherApi.parseWeatherJson(json, "-25.49,-64.97", useFahrenheit = true)
         assertEquals("72°F", imperial.temp)
-        assertEquals("Salta", imperial.city)
+        assertEquals("Metán", imperial.city)
         assertEquals("9 mph SE", imperial.wind)
         assertEquals("6 mi", imperial.visibility)
+    }
+
+    @Test
+    fun `prioriza nearest_area sobre coordenadas o ciudad guardada con fallback seguro`() {
+        val withArea = """{"current_condition": [{"temp_C": "20"}], "nearest_area": [{"areaName": [{"value": "San Justo"}]}]}"""
+        assertEquals("San Justo", LauncherApi.parseWeatherJson(withArea, "Buenos Aires", useFahrenheit = false).city)
+
+        val withoutArea = """{"current_condition": [{"temp_C": "20"}]}"""
+        assertEquals("Salta", LauncherApi.parseWeatherJson(withoutArea, "Salta", useFahrenheit = false).city)
     }
 
     @Test

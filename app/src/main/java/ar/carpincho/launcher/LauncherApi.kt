@@ -167,11 +167,9 @@ object LauncherApi {
                     ?.takeIf { it.isNotEmpty() }
                 ?: "Sin descripción"
 
-            val resolvedCity = requestedCity.trim().ifBlank {
-                area?.optJSONArray("areaName")?.optJSONObject(0)?.optString("value", "")?.trim()
-                    ?.takeIf { it.isNotEmpty() }
-                    ?: "Ubicación actual"
-            }
+            val areaName = area?.optJSONArray("areaName")?.optJSONObject(0)?.optString("value", "")?.trim()
+                ?.takeIf { it.isNotEmpty() }
+            val resolvedCity = areaName ?: requestedCity.trim().ifBlank { "Ubicación actual" }
 
             val windFormatted = formatNumberMetric(rawWindSpeed, " $speedUnit").let { base ->
                 if (base != "--" && windDir.isNotEmpty()) "$base $windDir" else base

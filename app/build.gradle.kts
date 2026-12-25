@@ -55,7 +55,7 @@ android {
                 ?.takeIf { it.isNotEmpty() }
                 ?: computedVersionName
 
-        applicationId = "ar.carpincho.launcher"
+        applicationId = "ar.carpincho.tvlauncher"
         minSdk = 24
         targetSdk = 35
         versionCode = baseVersionCode

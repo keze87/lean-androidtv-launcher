@@ -31,11 +31,9 @@ Launcher minimalista, sin publicidad y de ultra bajo consumo para **Android TV /
 
 ### Android TV — Downloader by AFTVnews
 
-Si instalás directo desde la TV con **Downloader by AFTVnews**, abrí la app y entrá a:
+Si instalás directo desde la TV con **Downloader by AFTVnews**, abrí la app e ingresá el código:
 
-```
-https://github.com/keze87/lean-androidtv-launcher/releases
-```
+**`8258633`** *(o entrá a `https://github.com/keze87/lean-androidtv-launcher/releases`)*
 
 Elegí el último `.apk` para descargarlo e instalarlo con el control remoto (D-Pad).
 

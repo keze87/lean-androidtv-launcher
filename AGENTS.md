@@ -8,10 +8,10 @@
 
 ## 🧉 Identity & Tone
 
-- User-facing UI copy and scripts embrace an authentic, friendly Argentine tone (_"ojo al piojo"_, _"joyita"_, _"cortala de una"_, _"más manija"_).
+- User-facing UI copy, logs, and scripts embrace an authentic, friendly Argentine tone (_"ojo al piojo"_, _"joyita"_, _"cortala de una"_, _"más manija"_).
 - Internal Kotlin code remains clean, modular, and strongly typed.
 - Every file/script must have a header comment explaining what it does and how to use it.
-- Comments and commits in Argentine Spanish.
+- Every comment must be in Argentine Spanish.
 - Carpincho-inspired warm amber/dark colorscheme.
 - Conventional commits with title AND body in Argentine Spanish (friendly Argentine tone); never add `Co-Authored-By` or AI attribution.
 
@@ -26,7 +26,7 @@ Minimalist, ad-free Android TV home launcher built with **Kotlin + Jetpack Compo
   - `LauncherViewModel.kt`, `AppRepository.kt`, `LauncherPrefs.kt`: installed app discovery, ordering, and hidden apps persistence.
   - `WallpaperBackground.kt`, `WallhavenCache.kt`, `WeatherCache.kt`: lightweight background and weather widget overlays.
 - **ADB Utilities**:
-  - `deploy.sh`: builds and installs APK over ADB.
+  - `deploy.sh`: builds release APK (incremental, `--force` to rebuild) and installs over ADB (USB/TCP).
   - `debloat_tv.sh`: optional ADB debloat script for Android TV bloatware.
 
 ---
@@ -38,7 +38,7 @@ Whenever changes are made to Kotlin/Android code, **always** execute before fina
 1. **Unit Tests**: `./gradlew testDebugUnitTest`
 2. **Build**: `./gradlew assembleDebug`
 3. **Security Hygiene**: Never commit `keystore.properties` or `local.properties`.
-4. **Commit**: After completing and verifying each change, create a conventional commit with both title and body in Argentine Spanish.
+4. **Commit**: After completing and verifying each change, create a conventional commit with both title and body in Argentine Spanish (friendly Argentine tone); never add `Co-Authored-By` or AI attribution.
 
 ### Force TDD
 

@@ -29,6 +29,16 @@ Launcher minimalista, sin publicidad y de ultra bajo consumo para **Android TV /
 
 > Escaneá el QR con tu cámara o tocá el botón para agregar **Carpincho TV Launcher** a **Obtainium**.
 
+### Android TV — Downloader by AFTVnews
+
+Si instalás directo desde la TV con **Downloader by AFTVnews**, abrí la app y entrá a:
+
+```
+https://github.com/keze87/lean-androidtv-launcher/releases
+```
+
+Elegí el último `.apk` para descargarlo e instalarlo con el control remoto (D-Pad).
+
 ## 🚀 Compilación e instalación
 
 ```bash

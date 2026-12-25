@@ -82,6 +82,8 @@ internal fun SettingsOverlay(
     }
     var localFeedback by remember { mutableStateOf<String?>(null) }
     var isImporting by remember { mutableStateOf(false) }
+    var updateInfo by remember { mutableStateOf<AppReleaseInfo?>(null) }
+    var isCheckingUpdate by remember { mutableStateOf(false) }
 
     val mainRowRequesters = remember {
         mapOf(
@@ -260,6 +262,49 @@ internal fun SettingsOverlay(
                                     onClick = {
                                         if (!AppRepository.openDefaultLauncherSettings(context)) {
                                             localFeedback = "Este dispositivo no expone el selector de launcher desde Ajustes"
+                                        }
+                                    }
+                                )
+
+                                SettingsMenuRow(
+                                    title = when {
+                                        isCheckingUpdate -> "Buscando actualizaciones..."
+                                        updateInfo != null -> "Instalar actualización ${updateInfo!!.tagName}"
+                                        else -> "Buscar actualización"
+                                    },
+                                    subtitle = when {
+                                        updateInfo != null -> "Tocá para descargar e instalar desde GitHub Releases"
+                                        else -> "Versión actual: ${AppUpdateInstaller.currentVersionName(context)}"
+                                    },
+                                    onClick = {
+                                        if (isCheckingUpdate) return@SettingsMenuRow
+                                        val pending = updateInfo
+                                        if (pending != null) {
+                                            isCheckingUpdate = true
+                                            localFeedback = "Descargando ${pending.tagName}..."
+                                            scope.launch {
+                                                val err = AppUpdateInstaller.downloadAndInstall(context, pending)
+                                                isCheckingUpdate = false
+                                                localFeedback = err ?: "Instalador abierto para ${pending.tagName}"
+                                            }
+                                        } else {
+                                            isCheckingUpdate = true
+                                            localFeedback = "Consultando GitHub Releases..."
+                                            scope.launch {
+                                                when (val res = AppUpdateInstaller.checkForUpdate(context)) {
+                                                    is AppUpdateCheckResult.Available -> {
+                                                        updateInfo = res.info
+                                                        localFeedback = "¡Hay versión nueva (${res.info.tagName})! Tocá de nuevo para instalar."
+                                                    }
+                                                    is AppUpdateCheckResult.UpToDate -> {
+                                                        localFeedback = "Ya tenés la última versión instalada ✓"
+                                                    }
+                                                    is AppUpdateCheckResult.Error -> {
+                                                        localFeedback = res.message
+                                                    }
+                                                }
+                                                isCheckingUpdate = false
+                                            }
                                         }
                                     }
                                 )

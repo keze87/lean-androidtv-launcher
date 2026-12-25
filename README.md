@@ -35,7 +35,7 @@ Si instalás directo desde la TV con **Downloader by AFTVnews**, abrí la app e 
 
 **`8258633`** *(o entrá a `https://github.com/keze87/lean-androidtv-launcher/releases`)*
 
-Elegí el último `.apk` para descargarlo e instalarlo con el control remoto (D-Pad).
+Elegí el último `.apk` para instalarlo.
 
 ## 🚀 Compilación e instalación
 
